@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Israt Jahan Oishi – Portfolio</title>
+<meta name="claude:search" content="Colorful personal portfolio of Israt Jahan Oishi, a computer science and engineering graduate from Dhaka. Shows a gradient hero, color-coded project cards for machine learning, web, hardware and 3D design, an IEEE paper, a work timeline from Ericsson, and skill chips. Visitors can filter projects by field. Also known as a developer or engineer resume site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f7fb; --surface:#ffffff; --ink:#121a2b; --muted:#55607a; --line:#dfe5f0;
+  --ai:#6d4aff; --web:#1f7ae0; --hw:#d97700; --design:#d6336c; --teal:#0d9488;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#0d1424; --surface:#151f35; --ink:#e9eefc; --muted:#9aa8c7; --line:#26334f; --ai:#9b86ff; --web:#5aa2ff; --hw:#ffb347; --design:#ff7aa8; --teal:#3fd0c0; color-scheme:dark;}
+}
+:root[data-theme="dark"]{--bg:#0d1424; --surface:#151f35; --ink:#e9eefc; --muted:#9aa8c7; --line:#26334f; --ai:#9b86ff; --web:#5aa2ff; --hw:#ffb347; --design:#ff7aa8; --teal:#3fd0c0; color-scheme:dark;}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Serif 4",Georgia,serif;font-size:1.05rem;line-height:1.65}
+h1,h2,h3,.sans{font-family:"Plus Jakarta Sans","Helvetica Neue",Arial,sans-serif}
+a{color:var(--web);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.wrap{max-width:66rem;margin:0 auto;padding:0 1.25rem}
+.hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(135deg,#1b2a6b 0%,#0d6f78 55%,#5a3fd6 100%)}
+.hero svg.deco{position:absolute;right:-40px;top:-30px;width:420px;max-width:70%;opacity:.35}
+.hero .wrap{position:relative;display:flex;gap:2rem;align-items:center;padding-top:4.5rem;padding-bottom:4rem;flex-wrap:wrap}
+.avatar{flex:none;width:9.5rem;height:9.5rem;border-radius:50%;display:grid;place-items:center;font:800 3.2rem "Plus Jakarta Sans",sans-serif;color:#fff;background:linear-gradient(135deg,#ff7aa8,#ffb347);border:5px solid rgba(255,255,255,.55);overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+h1{font-size:clamp(2.3rem,7vw,4.4rem);line-height:1.02;margin:0 0 .8rem;font-weight:800;letter-spacing:-.02em}
+.lede{max-width:36rem;font-size:1.2rem;margin:0 0 1.2rem;color:#eef3ff}
+.links{display:flex;flex-wrap:wrap;gap:.6rem}
+.links a{font:700 .95rem "Plus Jakarta Sans",sans-serif;color:#fff;text-decoration:none;border:1.5px solid rgba(255,255,255,.7);border-radius:999px;padding:.4rem 1rem}
+.links a:first-child{background:#fff;color:#1b2a6b}
+section{padding:3rem 0 0}
+h2{font-size:1.6rem;margin:0 0 1.1rem;font-weight:800;letter-spacing:-.01em}
+.paper{display:flex;gap:1rem;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--ai);border-radius:12px;padding:1.2rem 1.3rem}
+.badge{flex:none;font:800 .85rem "Plus Jakarta Sans",sans-serif;background:var(--ai);color:#fff;border-radius:8px;padding:.4rem .6rem}
+.paper h3{margin:0 0 .3rem;font-size:1.1rem}
+.paper p{margin:0}
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.2rem}
+.filters button{font:700 .92rem "Plus Jakarta Sans",sans-serif;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:.4rem 1rem;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(19rem,1fr));gap:1.1rem}
+.proj{--c:var(--teal);background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:12px;padding:1.1rem 1.2rem 1.2rem}
+.proj[hidden]{display:none}
+.c-ai{--c:var(--ai)} .c-web{--c:var(--web)} .c-hw{--c:var(--hw)} .c-design{--c:var(--design)}
+.ico{width:2.6rem;height:2.6rem;border-radius:10px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent);margin-bottom:.6rem}
+.ico svg{width:1.5rem;height:1.5rem}
+.proj h3{margin:0 0 .15rem;font-size:1.1rem;line-height:1.25}
+.stack{margin:0 0 .5rem;font:600 .85rem "Plus Jakarta Sans",sans-serif;color:var(--c)}
+.proj p{margin:0 0 .5rem;font-size:1rem}
+.proj a{font:700 .92rem "Plus Jakarta Sans",sans-serif;color:var(--c)}
+.timeline{position:relative;margin:0;padding:0 0 0 1.6rem;list-style:none;border-left:3px solid var(--line)}
+.timeline li{position:relative;padding:0 0 1.5rem}
+.timeline li::before{content:"";position:absolute;left:-2.2rem;top:.35rem;width:.9rem;height:.9rem;border-radius:50%;background:var(--teal);border:3px solid var(--bg)}
+.timeline li:nth-child(2)::before{background:var(--web)}
+.timeline li:nth-child(3)::before{background:var(--hw)}
+.timeline h3{margin:0;font-size:1.1rem}
+.when{margin:0 0 .3rem;color:var(--muted);font-size:.95rem}
+.timeline ul{margin:.2rem 0 0;padding-left:1.1rem}
+.timeline ul li{padding:0;margin:.2rem 0}
+.timeline ul li::before{display:none}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1rem}
+.skill{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem}
+.skill h3{margin:0 0 .5rem;font-size:1rem;color:var(--c)}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem}
+.chips span{font:600 .82rem "Plus Jakarta Sans",sans-serif;padding:.2rem .6rem;border-radius:999px;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
+.edu{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1.1rem 1.3rem}
+.edu p{margin:0 0 .3rem}
+footer{margin-top:3rem;padding:2rem 0 3rem;background:linear-gradient(135deg,#1b2a6b,#0d6f78);color:#fff;text-align:center}
+footer a{color:#fff}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 6l3.5 5M7 18l3.5-5M14 11l3.5-4M14 13l3.5 4"/></symbol>
+  <symbol id="i-web" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></symbol>
+  <symbol id="i-hw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+  <symbol id="i-design" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></symbol>
+</svg>
+
+<header class="hero">
+  <svg class="deco" viewBox="0 0 400 400" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1.5"><circle cx="200" cy="200" r="60"/><circle cx="200" cy="200" r="110"/><circle cx="200" cy="200" r="160"/><path d="M200 40v320M40 200h320M87 87l226 226M313 87L87 313"/><circle cx="200" cy="40" r="7" fill="#fff"/><circle cx="313" cy="87" r="7" fill="#fff"/><circle cx="360" cy="200" r="7" fill="#fff"/><circle cx="87" cy="313" r="7" fill="#fff"/></svg>
+  <div class="wrap">
+    <!-- To use your photo, replace IJ with: <img src="data:image/jpeg;base64,..." alt="Israt Jahan Oishi"> -->
+    <div class="avatar" role="img" aria-label="Initials IJ">IJ</div>
+    <div>
+      <h1>Israt Jahan Oishi</h1>
+      <p class="lede">Computer science and engineering graduate in Dhaka. I keep live telecom systems running at Ericsson, and I build projects in machine learning, web development, hardware, and 3D design.</p>
+      <div class="links">
+        <a href="mailto:zihansabah2@gmail.com">Email me</a>
+        <a href="https://www.linkedin.com/in/israt-jahan-oishi-1a7b112b4">LinkedIn</a>
+        <a href="https://github.com/Oishi381">GitHub</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+<section id="publication">
+  <h2>Publication</h2>
+  <div class="paper">
+    <div class="badge">IEEE</div>
+    <div>
+      <h3>Towards Developing an AI-Enhanced Blockchain-Based Real Estate Management System</h3>
+      <p>Co-authored with university teammates under faculty guidance. Accepted at the 2025 IEEE 2nd International Conference on Computing, Applications and Systems (COMPAS). <a href="https://lnkd.in/gUBaqDWJ"><em>Read the paper</em></a></p>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="filters" role="group" aria-label="Filter projects by field">
+    <button type="button" data-f="all" aria-pressed="true">All</button>
+    <button type="button" data-f="ai" aria-pressed="false">AI and ML</button>
+    <button type="button" data-f="web" aria-pressed="false">Web and software</button>
+    <button type="button" data-f="hw" aria-pressed="false">Hardware</button>
+    <button type="button" data-f="design" aria-pressed="false">Design</button>
+  </div>
+  <div class="grid">
+    <article class="proj c-ai" data-t="ai">
+      <div class="ico"><svg aria-hidden="true"><use href="#i-ai"/></svg></div>
+      <h3>Handwritten Variable Font Recognition</h3>
+      <div class="stack">Python, TensorFlow, Google Gemini</div>
+      <p>A CNN that classifies handwritten Bangla characters, with preprocessing for variable handwriting. Google Gemini is used together with it.</p>
+    </article>
+    <article class="proj c-ai" data-t="ai web">
+      <div class="ico"><svg aria-hidden="true"><use href="#i-ai"/></svg></div>
+      <h3>Blockchain Real Estate Management</h3>
+      <div class="stack">Solidity, Web3, MongoDB</div>
+      <p>A blockchain-backed system for transparent property transactions, built with smart contracts. It led to the IEEE paper.</p>
+      <a href="https://github.com/Oishi381/DEVELOPING-AN-AI-ENHANCED-BLOCKCHAIN-BASED-REAL-ESTATE-MANAGEMENT-SYSTEM">Code on GitHub</a>
+    </article>
+    <article class="proj c-hw" data-t="hw web">
+      <div class="ico"><svg aria-hidden="true"><use href="#i-hw"/></svg></div>
+      <h3>Print Korun, an automated printing machine</h3>
+      <div class="stack">Raspberry Pi, Python, Flask</div>
+      <p>A printing machine controlled through a web interface, with sensors and hardware integrated for automation.</p>
+      <a href="https://github.com/Naiem890/print_korun">Code on GitHub</a>
+    </article>
+    <article class="proj c-web" data-t="web">
+      <div class="ico"><svg aria-hidden="true"><use href="#i-web"/></svg></div>
+      <h3>Police and Criminal Database System</h3>
+      <div class="stack">HTML, JavaScript, PHP, SQL</div>
+      <p>A full-stack database system with role-based login and CRUD operations, built around privacy and access control.</p>
+      <a href="https://github.com/Oishi381/Police-Station-and-Criminal-Database-Management-System-main">Code on GitHub</a>
+    </article>
+    <article class="proj c-web" data-t="web">
+      <div class="ico"><svg aria-hidden="true"><use href="#i-web"/></svg></div>
+      <h3>Shop Expenses Tracker</h3>
+      <div class="stack">Java Swing, MySQL</div>
+      <p>A desktop app that records and summarizes monthly shop expenses.</p>
+      <a href="https://github.com/Oishi381/shop-expense-tracker-main">Code on GitHub</a>
+    </article>
+    <article class="proj c-web" data-t="web design">
+      <div class="ico"><svg aria-hidden="true"><use href="#i-web"/></svg></div>
+      <h3>Sugar and Sashimi, a dessert shop site</h3>
+      <div class="stack">HTML, CSS</div>
+      <p>A responsive website with product and contact pages.</p>
+      <a href="https://github.com/Oishi381/Sugar--Sashimiform">Code on GitHub</a>
+    </article>
+    <article class="proj c-ai" data-t="ai">
+      <div class="ico"><svg aria-hidden="true"><use href="#i-ai"/></svg></div>
+      <h3>Evaluation Design on ADHD</h3>
+      <div class="stack">Python</div>
+      <p>A model for evaluating student behavior and performance in an ADHD-related context.</p>
+    </article>
+    <article class="proj c-hw" data-t="hw">
+      <div class="ico"><svg aria-hidden="true"><use href="#i-hw"/></svg></div>
+      <h3>Automated Hand Wash System</h3>
+      <div class="stack">Arduino, sensors</div>
+      <p>A touchless hand wash dispenser activated by proximity sensors.</p>
+    </article>
+    <article class="proj c-design" data-t="design">
+      <div class="ico"><svg aria-hidden="true"><use href="#i-design"/></svg></div>
+      <h3>Osmany Hall Female Wing 3D model</h3>
+      <div class="stack">Blender</div>
+      <p>A 3D model showing spatial visualization, modeling, and digital presentation skills.</p>
+      <a href="https://www.canva.com/design/DAGhCw8kAdA/UC01_jGFMnFAw8fDzYemEQ/edit?utm_content=DAGhCw8kAdA&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=sharebutton">View the presentation</a>
+    </article>
+  </div>
+</section>
+
+<section id="experience">
+  <h2>Experience</h2>
+  <ol class="timeline">
+    <li>
+      <h3>Operations Engineer, Ericsson</h3>
+      <p class="when">August 2026 to present, Dhaka</p>
+      <ul>
+        <li>Promoted after one year. Support Grameenphone (Telenor) as an Ericsson vendor in charging operations and production support.</li>
+        <li>Coordinate with customer representatives and engineering teams to investigate service issues and follow up until resolution.</li>
+      </ul>
+    </li>
+    <li>
+      <h3>Associate Graduate Engineer, MS Delivery, Ericsson</h3>
+      <p class="when">August 2025 to August 2026, Dhaka</p>
+      <ul>
+        <li>Monitored production systems, investigated alarms and incidents, and recorded root causes in a structured way.</li>
+        <li>Wrote incident updates, procedures, and handover documentation, and performed changes under defined controls.</li>
+      </ul>
+    </li>
+    <li>
+      <h3>IT Intern, Teletalk Bangladesh Ltd</h3>
+      <p class="when">February to March 2024</p>
+      <ul>
+        <li>Worked on telecom IT operations, network performance, and infrastructure evaluation, and assisted with customer-support systems.</li>
+      </ul>
+    </li>
+  </ol>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="skills">
+    <div class="skill c-ai proj" style="border-top:6px solid var(--c)"><h3>AI and data</h3><div class="chips"><span>Python</span><span>TensorFlow</span><span>CNN models</span><span>Google Gemini</span><span>NumPy</span><span>Pandas</span></div></div>
+    <div class="skill c-web proj" style="border-top:6px solid var(--c)"><h3>Web and software</h3><div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>PHP</span><span>Java</span><span>SQL</span><span>Flask</span><span>MySQL</span><span>MongoDB</span><span>Git</span></div></div>
+    <div class="skill c-hw proj" style="border-top:6px solid var(--c)"><h3>Telecom and networking</h3><div class="chips"><span>Subnetting</span><span>VLANs</span><span>Routing and switching</span><span>Cisco Packet Tracer</span><span>Wireshark</span><span>Linux</span><span>Ubuntu</span><span>Root-cause analysis</span></div></div>
+    <div class="skill c-design proj" style="border-top:6px solid var(--c)"><h3>Design and creative</h3><div class="chips"><span>Figma</span><span>Photoshop</span><span>Illustrator</span><span>Premiere Pro</span><span>Canva Pro</span><span>Blender</span></div></div>
+    <div class="skill proj" style="border-top:6px solid var(--c)"><h3>Communication and business</h3><div class="chips"><span>Customer communication</span><span>Stakeholder communication</span><span>Teamwork</span><span>Issue follow-up</span><span>Presentations</span><span>Public performance</span><span>English</span><span>Bangla</span><span>Hindi</span></div></div>
+    <div class="skill c-hw proj" style="border-top:6px solid var(--c)"><h3>Documentation and productivity</h3><div class="chips"><span>Technical documentation</span><span>Reports and handovers</span><span>Microsoft Excel</span><span>Word</span><span>PowerPoint</span><span>Jira (basic)</span><span>Trello</span><span>LaTeX</span></div></div>
+    <div class="skill c-ai proj" style="border-top:6px solid var(--c)"><h3>Personal strengths</h3><div class="chips"><span>Works well under pressure</span><span>Quick learner</span><span>Quick problem solving</span><span>Generates ideas fast</span><span>Teamwork</span></div></div>
+  </div>
+</section>
+
+<section id="culture">
+  <h2>Cultural achievements</h2>
+  <div class="edu">
+    <p><strong>Four-year singing qualification</strong>, Bulbul Lalitakala Academy (Bulbul Academy of Fine Arts)</p>
+    <p><strong>Third position</strong>, Reading Competition, Bishwo Shahitto Kendro</p>
+  </div>
+</section>
+
+<section id="education">
+  <h2>Education</h2>
+  <div class="edu">
+    <p><strong>B.Sc. in Computer Science and Engineering</strong>, Military Institute of Science and Technology, Dhaka, 2025</p>
+    <p style="color:var(--muted)">HSC (Science), 2019, and SSC (Science), 2017, both with GPA 5.00, Viqarunnisa Noon School &amp; College, Dhaka. Languages: English (fluent), Bangla (native), Hindi (conversational).</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">Open to remote roles. <a href="mailto:zihansabah2@gmail.com">zihansabah2@gmail.com</a></div>
+</footer>
+
+<script>
+(function(){
+  var buttons=document.querySelectorAll('.filters button');
+  var items=document.querySelectorAll('.grid .proj');
+  buttons.forEach(function(b){
+    b.addEventListener('click',function(){
+      var f=b.getAttribute('data-f');
+      buttons.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+      items.forEach(function(it){
+        var tags=(it.getAttribute('data-t')||'').split(' ');
+        it.hidden=!(f==='all'||tags.indexOf(f)!==-1);
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
